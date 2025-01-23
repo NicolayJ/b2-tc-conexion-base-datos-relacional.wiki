@@ -137,7 +137,7 @@ FROM persona;
 
 ### Desde Scala establezca la conexión a la base datos
 
-Creamos un proyecto de scala y entramos al build.sbt para instalar las dependencias 
+* Creamos un proyecto de scala y entramos al build.sbt para instalar las dependencias el siguiente código es para hacer el uso de `SLICK` en nuestro código no haremos uso de ese codigo y en el build.sbt no se pondra una dependencia
 
 ```scala
 libraryDependencies ++= Seq(
@@ -149,24 +149,75 @@ libraryDependencies ++= Seq(
 
 ![image](https://github.com/user-attachments/assets/b0b2b03b-d5cb-442a-ab4c-875e04fddf76)
 
-A continuacion creamos un objeto de tipo scala en el src/main del proyecto, importamos la libreria y creamos una variable en donde se necesite poner la informacion necesaria para hacer la conexion con la base de datos 
+* A continuación creamos un objeto de tipo scala en el src/main del proyecto se crea una variable en donde se pone la configuración para hacer la conexión 
 
 
 ```scala
-import slick.jdbc.MySQLProfile.api._
+// Parámetros de conexión
+  val url = "jdbc:mysql://localhost:3306/consulta" // Nombre de la base de datos: consulta
+  val username = "root"
+  val password = "camomilla10.@"
 
-val db = Database.forURL("jdbc:mysql://localhost:3306/prueba_db", driver = "com.mysql.cj.jdbc.Driver", user = "tu_usuario", password = "tu_contraseña")
+  var connection: Connection = null
 ```
 
 ![image](https://github.com/user-attachments/assets/4b2acba5-f380-4f87-9e79-f60b0b247f4e)
 
+* Una vez hecho lo anterior mediante un try-catch hacemos la conexión y procesamos resultados guardando en variables los datos obtenidos de la base de datos y finalmente se imprime   
+
+
+```scala
+import java.sql.{Connection, DriverManager, ResultSet}
+
+object conexionSql extends App {
+  // Parámetros de conexión
+  val url = "jdbc:mysql://localhost:3306/consulta" // Nombre de la base de datos: consulta
+  val username = "root"
+  val password = "camomilla10.@"
+
+  var connection: Connection = null
+
+  try {
+    // Establecer la conexión
+    connection = DriverManager.getConnection(url, username, password)
+    println("Conexión exitosa a la base de datos!")
+
+    // Crear un Statement y ejecutar una consulta
+    val statement = connection.createStatement()
+    val resultSet: ResultSet = statement.executeQuery("SELECT * FROM persona")
+
+    // Procesar los resultados
+    while (resultSet.next()) {
+      val id = resultSet.getInt("id")
+      val nombre = resultSet.getString("nombre")
+      val edad = resultSet.getInt("edad")
+      val ciudad = resultSet.getString("ciudad")
+      val numeroIdentidad = resultSet.getString("numero_identidad")
+      println(s"ID: $id, \n\tNombre: $nombre, \n\tEdad: $edad, \n\tCiudad: $ciudad, \n\tNúmero de Identidad: $numeroIdentidad")
+      println("o-----------------------------------------------------+")
+    }
+
+
+  } catch {
+    case e: Exception => e.printStackTrace()
+  } finally {
+
+    // Cerrar la conexión
+    if (connection != null) {
+      connection.close()
+      println("Cerrando conexión...")
+    }
+  }
+  }
+
+}
+```
 
 
 
+![image](https://github.com/user-attachments/assets/c3c5e2e3-94fb-47c7-90aa-ea23924bc51b)
 
 
-
-(opcional) Desde Scala realice la consulta de todos los datos de la tabla de prueba. 
 
 
 ## BIBLIOGRAFIA
