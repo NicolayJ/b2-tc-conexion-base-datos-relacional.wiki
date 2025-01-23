@@ -135,7 +135,36 @@ FROM persona;
 ![image](https://github.com/user-attachments/assets/03a8b83d-bcf3-4848-a704-c43f3d4149e1)
 
 
-Desde Scala establezca la conexión a la base datos
+### Desde Scala establezca la conexión a la base datos
+
+Creamos un proyecto de scala y entramos al build.sbt para instalar las dependencias 
+
+```scala
+libraryDependencies ++= Seq(
+  "com.typesafe.slick" %% "slick" % "3.3.2", // Versión de Slick
+  "com.typesafe.slick" %% "slick-hikaricp" % "3.3.2", // Para el pool de conexiones HikariCP
+  "mysql" % "mysql-connector-java" % "8.0.33" // Conector JDBC para MySQL
+)
+```
+
+![image](https://github.com/user-attachments/assets/b0b2b03b-d5cb-442a-ab4c-875e04fddf76)
+
+A continuacion creamos un objeto de tipo scala en el src/main del proyecto, importamos la libreria y creamos una variable en donde se necesite poner la informacion necesaria para hacer la conexion con la base de datos 
+
+
+```scala
+import slick.jdbc.MySQLProfile.api._
+
+val db = Database.forURL("jdbc:mysql://localhost:3306/prueba_db", driver = "com.mysql.cj.jdbc.Driver", user = "tu_usuario", password = "tu_contraseña")
+```
+
+![image](https://github.com/user-attachments/assets/4b2acba5-f380-4f87-9e79-f60b0b247f4e)
+
+
+
+
+
+
 
 (opcional) Desde Scala realice la consulta de todos los datos de la tabla de prueba. 
 
