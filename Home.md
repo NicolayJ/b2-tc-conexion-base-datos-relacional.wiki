@@ -1,0 +1,90 @@
+# B2 - Trabajo Consulta 2: Conexión base de datos relacional
+**NOMBRE:** _Diego Nicolay Jiménez Carrión_
+
+## ¿Qué es JDBC y cuáles son sus componentes?
+
+Java Database Connectivity (JDBC) es una API que permite a las aplicaciones Java interactuar con bases de datos relacionales. Esta especificación define un conjunto de interfaces y clases que permiten realizar operaciones como establacer conexiones, ejecutar consultas SQL y procesar resultados.
+
+Los componentes principales de JDBC son:
+
+* **Driver JDBC:** Son los controladores de la API y son esenciales porque actúan como intermediarios entre la aplicación Java y la base de datos de la que se nutre. Cada sistema de gestión de bases de datos tiene su propio driver JDBC. Estos se usan para que la conexión se adecuada para cada tipo de base de datos que se usa.
+
+* **URL de conexión:** Este componente es una cadena que es responsable de la identificación de la base de datos a la que se tiene que acceder desde la aplicación Java. En ella hay información sobre el tipo de base de datos, la dirección del servidor, el puerto y algunos detalles más que son necesarios para poder realizar la conexión.
+
+* **API JDBC:** Proporciona un conjunto de clases e interfaces que facilitan la ejecución de consultas de tipo SQL. Además, también se puede hacer gestión de las transacciones y manipular los datos en las bases. Algunas de las clases clave son _‘Connection’_,_ ‘Statement’_ o _‘ResultSet’_
+
+
+## Documente 2 librerías de Scala que permitan conectarse a una base de datos relacional. En una tabla resuma sus diferencias.
+
+Slick y Doobie son dos de las bibliotecas más utilizadas en Scala para interactuar con bases de datos relacionales.
+
+### Slick
+
+Slick es una biblioteca avanzada de acceso a bases de datos para Scala que permite a los desarrolladores escribir consultas SQL utilizando la sintaxis de Scala. Esta biblioteca se basa en el concepto de Functional Relational Mapping (FRM), lo que significa que combina la programación funcional con el acceso a datos relacionales.
+
+**Características**
+
+* Composición de consultas: Slick permite construir consultas SQL de manera composicional, utilizando las colecciones de Scala.
+
+* Verificación estática: Todas las entidades y consultas son verificadas en tiempo de compilación, lo que ayuda a prevenir errores en tiempo de ejecución.
+
+* Integración con Futures: Permite realizar operaciones asíncronas fácilmente, lo que es útil para aplicaciones que requieren alta concurrencia.
+
+**Ventajas**
+
+* Consulta compleja: Soporta la creación de consultas SQL complejas de manera sencilla y legible.
+
+* Interoperabilidad: Al estar basado en Scala, se integra bien con otras bibliotecas y herramientas del ecosistema Scala.
+
+Desventajas
+
+* Curva de aprendizaje: Puede ser difícil para los nuevos usuarios debido a su enfoque funcional y la necesidad de comprender conceptos avanzados.
+
+* Configuración inicial: Requiere una configuración más extensa en comparación con otras bibliotecas más simples.
+
+### Doobie
+
+Doobie es otra biblioteca para interactuar con bases de datos SQL en Scala, pero se centra más en el uso del paradigma funcional y utiliza el concepto de "cats-effect" para manejar efectos secundarios.
+
+Características
+
+* Manejo de efectos: Utiliza ConnectionIO para manejar operaciones relacionadas con la base de datos, lo que permite un manejo más seguro y limpio de los efectos secundarios.
+
+* Transacciones completas: Soporta transacciones completas, lo que facilita el manejo de operaciones atómicas sobre la base de datos.
+
+Ventajas
+
+* Manejo robusto de errores: Proporciona un buen manejo de errores y tipos, lo que reduce la posibilidad de fallos en tiempo de ejecución.
+
+* Simplicidad en consultas: Las consultas se pueden escribir en un estilo muy declarativo y funcional.
+
+Desventajas
+
+* Dependencia de cats-effect: Requiere conocimientos previos sobre cats-effect, lo que puede ser una barrera para algunos desarrolladores.
+
+* Menor documentación: Aunque está creciendo, su comunidad y documentación son menos extensas en comparación con Slick.
+
+
+| Librería | Descripción | Ventajas | Desventajas |
+|----------|-------------|----------|-------------|
+| Slick    | Una biblioteca funcional para trabajar con bases de datos relacionales en Scala. Utiliza un enfoque basado en tipos para construir consultas SQL. | - Soporte para consultas complejas.  <br> - Integración con Futures para programación asíncrona. | - Curva de aprendizaje más pronunciada. |
+| Doobie   | Una biblioteca que proporciona un enfoque funcional para interactuar con bases de datos SQL en Scala, utilizando cats-effect. | - Soporte completo para transacciones. <br> - Buen manejo de errores y tipos. | - Requiere conocimientos previos sobre cats-effect. |
+
+
+
+Documentar cómo establecer una conexión a una base de datos relacional (mysql). Siga los siguientes pasos:
+
+Genere una base de datos en mysql
+
+Genere una tabla con datos de prueba
+
+Desde Scala establezca la conexión a la base datos
+
+(opcional) Desde Scala realice la consulta de todos los datos de la tabla de prueba. 
+
+El tercer punto lo documenta adjuntando capturas de pantalla. Adjuntar referencias.
+
+
+## BIBLIOGRAFIA
+
+JDBC: conectividad en bases de datos en Java | Tokio School. (s. f.). Tokio School. https://www.tokioschool.com/noticias/jdbc/
