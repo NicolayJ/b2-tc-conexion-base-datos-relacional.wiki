@@ -137,7 +137,7 @@ FROM persona;
 
 ### Desde Scala establezca la conexión a la base datos
 
-* Creamos un proyecto de scala y entramos al build.sbt para instalar las dependencias el siguiente código es para hacer el uso de `SLICK` en nuestro código no haremos uso de ese codigo y en el build.sbt no se pondra una dependencia
+* Creamos un proyecto de scala y entramos al build.sbt para instalar las dependencias el siguiente código es para hacer el uso de `SLICK` en nuestro código no haremos uso de ese código a excepción de la dependencia: `"mysql" % "mysql-connector-java" % "8.0.33"` y en el build.sbt no se pondra una dependencia
 
 ```scala
 libraryDependencies ++= Seq(
