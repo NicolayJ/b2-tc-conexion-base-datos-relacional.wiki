@@ -72,17 +72,72 @@ Desventajas
 
 
 
-Documentar cómo establecer una conexión a una base de datos relacional (mysql). Siga los siguientes pasos:
+## Documentación: Establecer una conexión a una base de datos relacional (MySQL) desde Scala
 
-Genere una base de datos en mysql
+### Generacion de una base de datos en MySql
 
-Genere una tabla con datos de prueba
+1. Crear una base de datos en MySQL
+
+* Para ello se puede usar la siguiente sentencia de sql en mysql:
+
+```sql 
+CREATE DATABASE consulta;
+```
+
+
+* Luego para asegurarnos que vamos a trabajar en la base de datos creada usamos lo siguiente:
+
+```sql 
+USE consulta; 
+```
+
+* Creamos una tabla dentro de la base de datos, esta tabla debe estar definida con sus atributos y del tipo que corresponden
+
+```sql 
+DROP TABLE IF EXISTS persona;
+CREATE TABLE persona (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50),
+    edad INT,
+    ciudad VARCHAR(50),
+    numero_identidad VARCHAR(50)
+);
+```
+
+* Insertamos datos para poder trabajar con esos datos como hacer consultas, analizar futuras estadisticas
+
+```sql 
+INSERT INTO persona (nombre, edad, ciudad, numero_identidad) VALUES
+('Juan Pérez', 28, 'Madrid', '12345678A'),
+('Laura Gómez', 34, 'Barcelona', '23456789B'),
+('Carlos Sánchez', 45, 'Valencia', '34567890C'),
+('Ana Martín', 29, 'Sevilla', '45678901D'),
+('Luis Fernández', 38, 'Bilbao', '56789012E'),
+('Marta Ruiz', 22, 'Zaragoza', '67890123F'),
+('José López', 50, 'Granada', '78901234G'),
+('Isabel Díaz', 31, 'Alicante', '89012345H'),
+('Pedro García', 40, 'Murcia', '90123456I'),
+('Sara Torres', 26, 'Palma de Mallorca', '01234567J');
+```
+
+![image](https://github.com/user-attachments/assets/efade4db-976c-41a1-bef4-001d36d155b1)
+
+
+![image](https://github.com/user-attachments/assets/8e62d966-11c7-4059-ae2b-add939a64b93)
+
+* Para poder ver los datos de nuestra en sql usaremos lo siguiente:
+
+```sql 
+SELECT * 
+FROM persona;
+```
+
+![image](https://github.com/user-attachments/assets/03a8b83d-bcf3-4848-a704-c43f3d4149e1)
+
 
 Desde Scala establezca la conexión a la base datos
 
 (opcional) Desde Scala realice la consulta de todos los datos de la tabla de prueba. 
-
-El tercer punto lo documenta adjuntando capturas de pantalla. Adjuntar referencias.
 
 
 ## BIBLIOGRAFIA
